@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Should /html-it absorb visual-explainer?</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card: #181b24;
+    --card-2: #1f2430;
+    --ink: #e8eaf0;
+    --muted: #9aa3b2;
+    --line: #2a2f3c;
+    --pro: #3ecf8e;
+    --con: #ff6b6b;
+    --ben: #6aa3ff;
+    --accent: #ffb454;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: radial-gradient(1200px 600px at 80% -10%, #1b2030 0%, var(--bg) 55%);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 48px 24px 80px; }
+  header { margin-bottom: 40px; }
+  .eyebrow {
+    text-transform: uppercase; letter-spacing: .14em; font-size: 12px;
+    color: var(--accent); font-weight: 700; margin-bottom: 12px;
+  }
+  h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; margin: 0 0 16px; }
+  .sub { color: var(--muted); font-size: 18px; max-width: 760px; }
+  .meta {
+    margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px;
+  }
+  .pill {
+    background: var(--card-2); border: 1px solid var(--line); color: var(--muted);
+    padding: 6px 12px; border-radius: 999px; font-size: 13px;
+  }
+  .pill b { color: var(--ink); font-weight: 600; }
+
+  .tl;dr {  }
+  .verdict {
+    margin: 8px 0 44px; padding: 22px 24px; border-radius: var(--radius);
+    background: linear-gradient(135deg, #18233a, #15301f);
+    border: 1px solid #2c4a3a;
+  }
+  .verdict h2 { margin: 0 0 8px; font-size: 18px; }
+  .verdict p { margin: 0; color: var(--ink); }
+  .verdict .tag { color: var(--pro); font-weight: 700; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+
+  .col {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 22px; position: relative; overflow: hidden;
+  }
+  .col::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  }
+  .col.pros::before { background: var(--pro); }
+  .col.cons::before { background: var(--con); }
+  .col.benefits::before { background: var(--ben); }
+  .col h3 {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 17px; margin: 6px 0 16px;
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .pros .dot { background: var(--pro); }
+  .cons .dot { background: var(--con); }
+  .benefits .dot { background: var(--ben); }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 12px 0; border-top: 1px solid var(--line); }
+  li:first-child { border-top: none; }
+  li b { display: block; margin-bottom: 3px; font-size: 14.5px; }
+  li span { color: var(--muted); font-size: 13.5px; }
+
+  .section-title {
+    margin: 56px 0 18px; font-size: 22px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  table { width: 100%; border-collapse: collapse; background: var(--card);
+    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: top; }
+  th { background: var(--card-2); color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; font-size: 12px; }
+  tr:last-child td { border-bottom: none; }
+  td b { color: var(--ink); }
+
+  .reco { margin-top: 56px; }
+  .steps { counter-reset: step; display: grid; gap: 14px; }
+  .step {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 18px 20px 18px 60px; position: relative;
+  }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 18px; top: 18px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent); color: #1a1206; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; font-size: 14px;
+  }
+  .step b { display: block; margin-bottom: 3px; }
+  .step span { color: var(--muted); font-size: 13.5px; }
+
+  footer { margin-top: 64px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 20px; }
+  a { color: var(--ben); }
+  code { background: var(--card-2); padding: 2px 6px; border-radius: 6px; font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Skill evaluation · 2026-06-06</div>
+    <h1>Should <code>/html-it</code> absorb<br>visual-explainer?</h1>
+    <p class="sub">An assessment of whether to enhance the <code>/html-it</code> skill with capabilities and ideas from
+      <a href="https://github.com/nicobailon/visual-explainer">nicobailon/visual-explainer</a> — a skill that turns
+      terminal output, diffs, and plans into self-contained, styled HTML pages.</p>
+    <div class="meta">
+      <span class="pill"><b>visual-explainer:</b> MIT · 8 slash commands</span>
+      <span class="pill"><b>Stack:</b> HTML/CSS · Mermaid · Chart.js</span>
+      <span class="pill"><b>Deps:</b> browser + optional CDNs</span>
+      <span class="pill"><b>Deploy:</b> Vercel via <code>/share-page</code></span>
+    </div>
+  </header>
+
+  <div class="verdict">
+    <h2>TL;DR — <span class="tag">Yes, selectively borrow; don't bulk-merge.</span></h2>
+    <p>The strongest, lowest-risk wins are the <b>presets</b> (diff review, plan review, project recap) and <b>Mermaid + Chart.js</b>
+      support. Adopt those as opt-in modes inside <code>/html-it</code>. Leave the Vercel deployment and the multi-harness
+      packaging out of scope unless you actually need shareable URLs — that's where most of the cost and coupling lives.</p>
+  </div>
+
+  <div class="grid">
+
+    <!-- PROS -->
+    <div class="col pros">
+      <h3><span class="dot"></span> Pros — reasons to add it</h3>
+      <ul>
+        <li><b>Richer output than raw HTML</b><span>Mermaid flowcharts, CSS-Grid architecture views, and Chart.js dashboards turn ASCII/box-drawing soup into something readable.</span></li>
+        <li><b>Ready-made workflow presets</b><span>diff-review, plan-review, project-recap, fact-check — these are concrete, high-value templates you'd otherwise design from scratch.</span></li>
+        <li><b>Self-contained, no build step</b><span>Output is a single HTML file; CDNs are optional. Plays nicely with a simple "write a file and open it" model.</span></li>
+        <li><b>Slide-deck mode</b><span>A <code>--slides</code> flag reframes any output as a presentation — cheap to reuse for recaps and reviews.</span></li>
+        <li><b>MIT-licensed</b><span>You can copy patterns/snippets directly into <code>/html-it</code> without legal friction.</span></li>
+      </ul>
+    </div>
+
+    <!-- CONS -->
+    <div class="col cons">
+      <h3><span class="dot"></span> Cons — reasons to be cautious</h3>
+      <ul>
+        <li><b>Scope creep</b><span>8 commands + slide mode is a lot of surface. <code>/html-it</code> likely wants to stay a focused "content → HTML" verb, not a visualization suite.</span></li>
+        <li><b>CDN dependency for the good parts</b><span>Mermaid and Chart.js are the headline features, but they pull external scripts — a problem in offline/air-gapped or strict-CSP contexts.</span></li>
+        <li><b>Vercel coupling</b><span><code>/share-page</code> depends on a separate <code>vercel-deploy</code> skill and an account. That's an external service + auth surface you may not want.</span></li>
+        <li><b>Opinionated output paths</b><span>Writes to <code>~/.agent/diagrams/</code> and auto-opens a browser — conventions that may clash with <code>/html-it</code>'s own.</span></li>
+        <li><b>Overlap & redundancy</b><span>If <code>/html-it</code> already produces HTML, much of this duplicates intent; merging wholesale risks two ways to do the same thing.</span></li>
+        <li><b>Maintenance drift</b><span>Mermaid/Chart.js APIs and CDN versions change; you inherit that upkeep.</span></li>
+      </ul>
+    </div>
+
+    <!-- BENEFITS -->
+    <div class="col benefits">
+      <h3><span class="dot"></span> Benefits — what users gain</h3>
+      <ul>
+        <li><b>Comprehension at a glance</b><span>Diagrams and charts communicate architecture and data far faster than monospace tables.</span></li>
+        <li><b>Faster context-switching</b><span>project-recap "mental model snapshots" help users re-enter work after a break.</span></li>
+        <li><b>Better review ergonomics</b><span>Visual diff/plan reviews surface risk and structure that a flat diff hides.</span></li>
+        <li><b>Shareable artifacts</b><span>A single HTML file (or a Vercel URL) is easy to hand to a teammate or stakeholder.</span></li>
+        <li><b>Consistent, polished styling</b><span>Professional typography and theming out of the box, instead of bespoke CSS each time.</span></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- DECISION MATRIX -->
+  <h2 class="section-title">What to adopt vs. skip</h2>
+  <table>
+    <thead>
+      <tr><th>Capability</th><th>Value</th><th>Cost / risk</th><th>Verdict</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><b>Mermaid diagrams</b></td><td>High</td><td>CDN dependency</td><td>✅ Adopt (opt-in, with inline fallback)</td></tr>
+      <tr><td><b>Chart.js dashboards</b></td><td>Medium-High</td><td>CDN dependency</td><td>✅ Adopt (opt-in)</td></tr>
+      <tr><td><b>diff / plan / recap presets</b></td><td>High</td><td>Template upkeep</td><td>✅ Adopt as templates</td></tr>
+      <tr><td><b>Slide-deck mode</b></td><td>Medium</td><td>Low</td><td>✅ Adopt the <code>--slides</code> idea</td></tr>
+      <tr><td><b>Self-contained file output</b></td><td>High</td><td>Low</td><td>✅ Align with existing behavior</td></tr>
+      <tr><td><b>Vercel <code>/share-page</code></b></td><td>Situational</td><td>External service + auth</td><td>⚠️ Skip unless you need URLs</td></tr>
+      <tr><td><b>Multi-harness packaging</b></td><td>Low (for you)</td><td>Maintenance</td><td>❌ Out of scope</td></tr>
+      <tr><td><b>Fixed <code>~/.agent/diagrams</code> path</b></td><td>Low</td><td>Convention clash</td><td>❌ Keep <code>/html-it</code>'s own paths</td></tr>
+    </tbody>
+  </table>
+
+  <!-- RECOMMENDATION -->
+  <div class="reco">
+    <h2 class="section-title">Recommended path</h2>
+    <div class="steps">
+      <div class="step"><b>Add an opt-in "rich" mode to /html-it</b><span>Default stays plain, dependency-free HTML. A flag enables Mermaid/Chart.js, loaded from CDN with a graceful degradation note when offline.</span></div>
+      <div class="step"><b>Port 2–3 presets first</b><span>Start with diff-review and project-recap — the highest-leverage templates — and validate they fit your output conventions before adding more.</span></div>
+      <div class="step"><b>Keep deployment external</b><span>Don't bake in Vercel. If sharing is needed, call it out as a separate, optional step rather than coupling it into the skill.</span></div>
+      <div class="step"><b>Reuse code under MIT, attribute it</b><span>Lift CSS/templating patterns directly, credit visual-explainer in the skill's notes, and keep your own file-path and theming conventions.</span></div>
+    </div>
+  </div>
+
+  <footer>
+    Generated as a decision aid. Sources: <a href="https://github.com/nicobailon/visual-explainer">visual-explainer README</a> (MIT).
+    Note: the <code>/html-it</code> skill itself wasn't available in this environment, so its current capabilities are inferred from its
+    apparent purpose (content → HTML). Re-confirm overlaps against the real skill before implementing.
+  </footer>
+
+</div>
+</body>
+</html>
